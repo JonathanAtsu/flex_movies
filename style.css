@@ -303,3 +303,42 @@ footer {
     width: 320px;
   }
 }
+
+
+/* loading card */
+
+.loading-card {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loading-img {
+ height: 250px;
+  background-color: #b8b6b679; 
+  animation: plus 1.5s infinite alternate;
+}
+
+.loading-title {
+  width: 100%;
+  height: 30px;
+  background-color: #b8b6b679;
+  animation: plus 1.7s infinite alternate;
+}
+
+.loading-year {
+  width: 100%;
+  height: 20px;
+  background-color: #b8b6b679;
+  animation: plus 1.9s infinite alternate;
+}
+
+@keyframes plus {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
