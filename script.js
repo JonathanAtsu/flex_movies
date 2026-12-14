@@ -1,4 +1,4 @@
-// http://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel
+// https://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel
 const movieSearch = document.getElementById("searchInput")
 const movieWrapper = document.querySelector(".movies-grid")
 
@@ -7,7 +7,7 @@ let sortedMovies = []
 
 async function loadMovies() {
   const response = await fetch(
-    "http://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel"
+    "https://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel"
   )
   const marvelData = await response.json()
 
