@@ -51,7 +51,7 @@ function showMovies(movieList) {
         class="movie-card__img"
         src="${moviePost.Poster}"
         alt=""
-        onerror="this.onerror = null; this.src = './my-poster.png'"
+        onerror="this.onerror = null; this.src = './assets/my-poster.png'"
       />
       <h2 class="movie-card__title">${moviePost.Title}</h2>
       <p class="movie-card__year">${moviePost.Year}</p>
