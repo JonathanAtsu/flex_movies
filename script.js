@@ -1,17 +1,18 @@
 // https://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel
 const movieSearch = document.getElementById("searchInput")
 const movieWrapper = document.querySelector(".movies-grid")
+const API_KEY = "8b4842cf"
 
 let movies = []
 let sortedMovies = []
-
 async function loadMovies() {
-  const response = await fetch(
-    "https://www.omdbapi.com/?i=tt3896198&apikey=8b4842cf&s=marvel"
-  )
-  const marvelData = await response.json()
+  const searchText = movieSearch.value.trim()
+  const title = searchText || "Marvel"
+  const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(title)}`
 
-  movies = marvelData.Search ?? []
+  const response = await fetch(url)
+  const data = await response.json()
+  movies = data.Search ?? []
   main()
 }
 
@@ -28,7 +29,7 @@ function main(filter) {
     sortedMovies.sort((a, b) => a.Year.localeCompare(b.Year))
   }
 
-  updateSearch()
+ showMovies(sortedMovies)
 }
 
 function searchMovies(movieList, text) {
@@ -60,7 +61,7 @@ function showMovies(movieList) {
 
   movieWrapper.innerHTML = movieHTML
 }
-movieSearch.addEventListener("input", updateSearch)
+movieSearch.addEventListener("input", loadMovies)
 
 
 loadMovies()
